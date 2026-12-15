@@ -13,7 +13,7 @@ public class Etudiant {
     private Long id;
 
     @Column(nullable = false, length = 100)
-    @NotBlank(message = "Le nom est obligatoire")
+    //@NotBlank(message = "Le nom est obligatoire")
     private String nom;
 
     @Column(nullable = false, unique = true, length = 150)
