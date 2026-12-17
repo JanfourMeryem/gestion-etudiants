@@ -116,4 +116,18 @@ public class UiSteps {
 
         return "http://localhost:" + port;
     }
+
+    private String nomAjoute;
+
+    @Quand("j'ajoute depuis l'interface un étudiant avec un email unique")
+    public void jAjouteUnEtudiantUnique() {
+        String suffixe = String.valueOf(System.currentTimeMillis());
+        nomAjoute = "Smoke " + suffixe;
+        homePage.ajouter(nomAjoute, "smoke" + suffixe + "@univ.ma");
+    }
+
+    @Alors("l'étudiant ajouté apparaît dans la liste affichée")
+    public void lEtudiantAjouteApparait() {
+        lEtudiantApparait(nomAjoute);
+    }
 }
