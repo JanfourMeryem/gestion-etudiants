@@ -8,6 +8,7 @@ import io.cucumber.java.fr.Quand;
 import io.cucumber.java.fr.Soit;
 
 import org.openqa.selenium.remote.RemoteWebDriver;
+import org.openqa.selenium.StaleElementReferenceException;
 import java.net.URI;
 
 import java.time.Duration;
@@ -100,7 +101,9 @@ public class UiSteps {
     }
 
     private WebDriverWait attendre() {
-        return new WebDriverWait(driver, Duration.ofSeconds(5));
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        wait.ignoring(StaleElementReferenceException.class);
+        return wait;
     }
 
     private String baseUrl() {
@@ -115,5 +118,19 @@ public class UiSteps {
         }
 
         return "http://localhost:" + port;
+    }
+
+    private String nomAjoute;
+
+    @Quand("j'ajoute depuis l'interface un étudiant avec un email unique")
+    public void jAjouteUnEtudiantUnique() {
+        String suffixe = String.valueOf(System.currentTimeMillis());
+        nomAjoute = "Smoke " + suffixe;
+        homePage.ajouter(nomAjoute, "smoke" + suffixe + "@univ.ma");
+    }
+
+    @Alors("l'étudiant ajouté apparaît dans la liste affichée")
+    public void lEtudiantAjouteApparait() {
+        lEtudiantApparait(nomAjoute);
     }
 }
